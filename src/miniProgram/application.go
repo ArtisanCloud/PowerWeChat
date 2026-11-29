@@ -533,8 +533,9 @@ func MapUserConfig(userConfig *UserConfig) (*object.HashMap, error) {
 		"app_id": userConfig.AppID,
 		"secret": userConfig.Secret,
 
-		"app_key":  userConfig.AppKey,  // 现网AppKey
-		"offer_id": userConfig.OfferID, // OfferID(支付应用ID) 等同于商户号
+		"app_key":     userConfig.AppKey,
+		"sandbox_key": userConfig.SandBoxKey,
+		"offer_id":    userConfig.OfferID,
 
 		"token":               userConfig.Token,
 		"aes_key":             userConfig.AESKey,
