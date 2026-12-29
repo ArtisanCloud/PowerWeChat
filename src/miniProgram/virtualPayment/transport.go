@@ -68,7 +68,7 @@ func (client *Client) postXPay(ctx context.Context, path string, env int8, signe
 
 func (client *Client) sendXPay(ctx context.Context, path string, body []byte, paySig string) ([]byte, response.BaseResponse, error) {
 	// Reuse the configured HTTP transport and access-token middleware. Decode here
-	// so the unsigned delivery endpoint can also return an empty success body.
+	// so the delivery endpoint can also return an empty success body.
 	baseURL := client.App.GetConfig().GetString("http.base_uri", "https://api.weixin.qq.com/")
 	df := dataflow.NewDataflow(client.HttpHelper.GetClient(), client.GetMiddlewareOfAccessToken, &dataflow.Option{BaseUrl: baseURL}).
 		WithContext(ctx).Uri(path).Method(http.MethodPost).
