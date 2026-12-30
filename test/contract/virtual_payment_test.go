@@ -133,7 +133,7 @@ func TestVirtualPaymentWireAndFulfillment(t *testing.T) {
 		case "/xpay/notify_provide_goods":
 			assert.JSONEq(t, `{"env":1,"order_id":"order-001"}`, string(raw))
 			assert.Equal(t, "new-token", token)
-			assert.False(t, r.URL.Query().Has("pay_sig"))
+			assert.Equal(t, virtualSign(virtualTestKey, r.URL.Path+"&"+string(raw)), sign)
 			notified.Store(true)
 			w.WriteHeader(http.StatusNoContent)
 		case "/xpay/start_upload_goods":
