@@ -114,7 +114,7 @@ func (client *Client) NotifyProvideGoods(ctx context.Context, in *request.Notify
 	if in == nil || (in.OrderID == "") == (in.WxOrderID == "") {
 		return nil, errors.New("virtual payment: exactly one order number is required")
 	}
-	_, status, err := client.postXPay(ctx, "/xpay/notify_provide_goods", in.Env, false, in)
+	_, status, err := client.postXPay(ctx, "/xpay/notify_provide_goods", in.Env, true, in)
 	if err != nil {
 		return nil, err
 	}
