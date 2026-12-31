@@ -81,15 +81,17 @@ func (comp *Client) List(ctx context.Context, id int) (*response.ResponseDepartm
 	return result, err
 }
 
-// 获取子部门ID列表
+// 获取子部门ID列表，id 为 0 时获取所有可见部门。
 // https://developer.work.weixin.qq.com/document/path/95350
 func (comp *Client) SimpleList(ctx context.Context, id int) (*response.ResponseDepartmentIDList, error) {
 
 	result := &response.ResponseDepartmentIDList{}
 
-	_, err := comp.BaseClient.HttpGet(ctx, "cgi-bin/department/simplelist", &object.StringMap{
-		"id": fmt.Sprintf("%d", id),
-	}, nil, result)
+	query := object.StringMap{}
+	if id != 0 {
+		query["id"] = fmt.Sprintf("%d", id)
+	}
+	_, err := comp.BaseClient.HttpGet(ctx, "cgi-bin/department/simplelist", &query, nil, result)
 
 	return result, err
 }
